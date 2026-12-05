@@ -1,11 +1,11 @@
 <#
-  serve.ps1 — tiny static web server for the GD-03 frontend (no Node, Python or installs required).
-  Usage:   .\serve.ps1            (default port 5500)
-           .\serve.ps1 -Port 8080
+  serve-frontend.ps1 — tiny static web server for the GD-03 frontend (no Node, Python or installs required).
+  Usage:   .\serve-frontend.ps1            (default port 5500)
+           .\serve-frontend.ps1 -Port 8080
 #>
 param([int]$Port = 5500)
 
-$root = $PSScriptRoot
+$root = Join-Path $PSScriptRoot "Frontend"
 $mime = @{
   ".html"="text/html; charset=utf-8"; ".css"="text/css; charset=utf-8"; ".js"="text/javascript; charset=utf-8";
   ".json"="application/json; charset=utf-8"; ".svg"="image/svg+xml"; ".png"="image/png"; ".ico"="image/x-icon"; ".txt"="text/plain; charset=utf-8"
@@ -14,7 +14,7 @@ $mime = @{
 $listener = [System.Net.HttpListener]::new()
 $listener.Prefixes.Add("http://localhost:$Port/")
 try { $listener.Start() } catch {
-  Write-Host "Could not start on port $Port. Try: .\serve.ps1 -Port 8080" -ForegroundColor Red
+  Write-Host "Could not start on port $Port. Try: .\serve-frontend.ps1 -Port 8080" -ForegroundColor Red
   exit 1
 }
 

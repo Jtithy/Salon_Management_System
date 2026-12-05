@@ -32,3 +32,5 @@ release/
 *.db-shm
 *.sqlite-wal
 *.sqlite-shm
+# Local repository/editor metadata (do not include these in shared ZIPs)
+.vscode/
