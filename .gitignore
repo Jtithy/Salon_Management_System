@@ -1,46 +1,34 @@
-
-# Dependencies
-node_modules/
-
-# Environment variables and secrets
+# Environment variables
 .env
 .env.*
 !.env.example
 
+# Dependencies
+node_modules/
+
 # Logs
-logs/
 *.log
+logs/
 npm-debug.log*
 yarn-debug.log*
+yarn-error.log*
 pnpm-debug.log*
 
-# Electron build output
+# Build files
 dist/
-release/
+build/
 out/
+release/
 
-# Database files and backups
-*.sql.bak
-*.sqlite
-*.sqlite3
-*.db
+# Cache
+.cache/
+.parcel-cache/
 
-# Code editor settings
-.vscode/
-.idea/
+# Electron build artifacts
+*.asar
 
-# Operating system files
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# Temporary files
-*.tmp
-*.temp
-temp/
-
-# Test coverage
-coverage/
-
-# Debugging
-npm-debug.log*
+# SQLite temporary files
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
