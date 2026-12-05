@@ -343,7 +343,7 @@
   "demo": {
     "salonName": "Grooming Lounge",
     "owner": "Salon Owner",
-    "ownerFirst": "Tithy",
+    "ownerFirst": "A",
     "services": {
       "classicHaircut": "Classic Haircut", "beardTrim": "Beard Trim", "haircutBeard": "Haircut + Beard",
       "hotTowelShave": "Hot Towel Shave", "charcoalFacial": "Charcoal Facial", "hairWash": "Hair Wash",
