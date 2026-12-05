@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS services (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(120) NOT NULL,
   description TEXT,
+  category VARCHAR(80) NOT NULL DEFAULT 'General',
   duration_minutes SMALLINT UNSIGNED NOT NULL DEFAULT 30,
   price DECIMAL(10,2) NOT NULL DEFAULT 0,
   status ENUM('active','inactive') NOT NULL DEFAULT 'active',
@@ -79,3 +80,6 @@ CREATE TABLE IF NOT EXISTS invoice_items (
   CONSTRAINT fk_invoice_items_invoice FOREIGN KEY (invoice_id) REFERENCES invoices(id) ON DELETE CASCADE,
   CONSTRAINT fk_invoice_items_service FOREIGN KEY (service_id) REFERENCES services(id) ON DELETE SET NULL
 );
+
+-- Existing databases: if the services table already exists without category, run once:
+-- ALTER TABLE services ADD COLUMN category VARCHAR(80) NOT NULL DEFAULT 'General';

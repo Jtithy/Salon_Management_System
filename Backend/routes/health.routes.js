@@ -7,7 +7,14 @@ router.get("/", async (_req, res) => {
     await pool.query("SELECT 1");
     res.json({ status: "ok", message: "Salon Management API is running", database: "connected" });
   } catch (error) {
-    res.status(503).json({ status: "degraded", message: "API is running but database connection failed", database: "disconnected" });
+    // Keep credentials out of the response; log the diagnostic in the server terminal.
+    console.error("MySQL health check failed:", error.code || error.message);
+    res.status(503).json({
+      status: "degraded",
+      message: "API is running, but MySQL could not be reached. Check the server terminal and .env settings.",
+      database: "disconnected",
+      code: error.code || "DB_CONNECTION_FAILED"
+    });
   }
 });
 module.exports = router;

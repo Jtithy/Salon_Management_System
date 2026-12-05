@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node Backend/server.js",
     "dev": "nodemon Backend/server.js",
-    "desktop": "electron ."
+    "desktop": "electron .",
+    "check": "node --check Backend/server.js && node --check Backend/routes/customers.routes.js && node --check Backend/routes/services.routes.js && node --check Backend/routes/health.routes.js && node --check electron/main.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

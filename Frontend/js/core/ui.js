@@ -28,7 +28,7 @@ export function openForm({ eyebrowKey, titleKey, titleParams, submitKey = "commo
   }).join("");
 
   const form = $("#formModalForm");
-  form.onsubmit = event => {
+  form.onsubmit = async event => {
     event.preventDefault();
     let ok = true;
     fields.forEach(f => {
@@ -40,7 +40,16 @@ export function openForm({ eyebrowKey, titleKey, titleParams, submitKey = "commo
     });
     if (!ok) return toast(t("common.fillRequired"), "error");
     const data = Object.fromEntries(new FormData(form).entries());
-    if (onSubmit(data) !== false) $("#formModal").close();
+    const submitButton = $("#formSubmit");
+    submitButton.disabled = true;
+    try {
+      const result = await onSubmit(data);
+      if (result !== false) $("#formModal").close();
+    } catch (error) {
+      toast(error?.message || "Could not save this record.", "error");
+    } finally {
+      submitButton.disabled = false;
+    }
   };
   $("#formModal").showModal();
   form.querySelector("input,select")?.focus();
