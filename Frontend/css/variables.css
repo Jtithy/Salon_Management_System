@@ -1,0 +1,23 @@
+/* Design tokens — Teal + White + Charcoal */
+:root {
+  /* Teal */
+  --teal-950:#06302f; --teal-900:#0a4442; --teal-800:#0d5f5b; --teal-700:#0f766e;
+  --teal-600:#14948a; --teal-500:#20a99b; --teal-300:#8fd8cf; --teal-100:#daf3ef; --teal-50:#f0faf8;
+  /* Charcoal */
+  --char-950:#14191b; --char-900:#1b2124; --char-800:#232b2f; --char-700:#2e373b;
+  --char-600:#414c51; --char-500:#5d6a70; --char-400:#8a979c; --char-300:#b6c0c3;
+  --char-200:#dde3e5; --char-100:#eef1f2; --char-50:#f6f8f8;
+  /* White */
+  --white:#ffffff;
+  /* Semantic (muted, so the palette stays teal / white / charcoal) */
+  --amber:#a8650f; --amber-bg:#fdf3e1; --danger:#b4453f; --danger-bg:#fdecea;
+
+  --ink:var(--char-800); --muted:var(--char-500); --line:var(--char-200);
+  --canvas:#f4f7f7; --surface:var(--white);
+  --shadow:0 6px 22px rgba(20,25,27,.05);
+  --radius:12px;
+  --sidebar-w:256px;
+
+  /* Payment channels */
+  --ch-cash:var(--teal-600); --ch-bkash:var(--char-700); --ch-nagad:var(--teal-300); --ch-card:var(--char-300);
+}
