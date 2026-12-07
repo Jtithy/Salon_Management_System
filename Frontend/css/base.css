@@ -1,0 +1,13 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:"DM Sans","Noto Sans Bengali","Nirmala UI","Segoe UI",sans-serif;font-size:14px;line-height:1.5}
+html[lang="bn"] body{font-family:"Noto Sans Bengali","Nirmala UI","Segoe UI","DM Sans",sans-serif;line-height:1.65}
+h1,h2,.stat-value,.brand-copy strong{font-family:"Manrope","Noto Sans Bengali","Nirmala UI",sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid rgba(32,169,155,.35);outline-offset:2px}
+kbd{font-family:inherit;font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;background:rgba(0,0,0,.08);border:1px solid rgba(0,0,0,.1)}
+.btn-primary kbd{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.25)}
+.mt{margin-top:14px}
+.full-width{width:100%}

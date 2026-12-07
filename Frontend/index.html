@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GD-03 | Men's Salon Management Suite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- ========== SIDEBAR ========== -->
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#/dashboard" aria-label="GD-03">
+          <span class="brand-mark">✂</span>
+          <span class="brand-copy"
+            ><strong>GEKKO<span> SALON</span></strong
+            ><small data-i18n="app.brandSub">MANAGEMENT SUITE</small></span
+          >
+        </a>
+
+        <div class="branch-switcher">
+          <span class="branch-avatar">♂</span>
+          <span class="branch-details"
+            ><strong id="branchName"></strong
+            ><small data-i18n="app.branchMeta"
+              >Men's grooming · Dhaka</small
+            ></span
+          >
+        </div>
+
+        <p class="nav-label" data-i18n="nav.workspace">WORKSPACE</p>
+        <nav class="main-nav" aria-label="Main">
+          <a class="nav-item" href="#/dashboard" data-route="dashboard"
+            ><span class="nav-icon">▦</span
+            ><span data-i18n="nav.dashboard">Overview</span></a
+          >
+          <a class="nav-item" href="#/queue" data-route="queue"
+            ><span class="nav-icon">☷</span
+            ><span data-i18n="nav.queue">Queue & Booking</span
+            ><span class="nav-count" id="queueNavCount">0</span></a
+          >
+          <a class="nav-item" href="#/billing" data-route="billing"
+            ><span class="nav-icon">▤</span
+            ><span data-i18n="nav.billing">Billing / POS</span></a
+          >
+          <a class="nav-item" href="#/customers" data-route="customers"
+            ><span class="nav-icon">♙</span
+            ><span data-i18n="nav.customers">Customers</span></a
+          >
+        </nav>
+
+        <p class="nav-label" data-i18n="nav.management">MANAGEMENT</p>
+        <nav class="main-nav" aria-label="Management">
+          <a class="nav-item" href="#/services" data-route="services"
+            ><span class="nav-icon">✂</span
+            ><span data-i18n="nav.services">Services</span></a
+          >
+          <a class="nav-item" href="#/staff" data-route="staff"
+            ><span class="nav-icon">♟</span
+            ><span data-i18n="nav.staff">Staff & Commission</span></a
+          >
+          <a class="nav-item" href="#/inventory" data-route="inventory"
+            ><span class="nav-icon">▣</span
+            ><span data-i18n="nav.inventory">Inventory</span></a
+          >
+          <a class="nav-item" href="#/reports" data-route="reports"
+            ><span class="nav-icon">▥</span
+            ><span data-i18n="nav.reports">Aajker Hisab</span></a
+          >
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="offline-status">
+            <span class="status-dot"></span
+            ><span data-i18n="app.demoLocal">Demo mode · Local only</span>
+          </div>
+          <a class="nav-item" href="#/settings" data-route="settings"
+            ><span class="nav-icon">⚙</span
+            ><span data-i18n="nav.settings">Settings</span></a
+          >
+          <div class="user-profile">
+            <div class="user-avatar" id="sideAvatar">TT</div>
+            <div class="user-meta">
+              <strong data-i18n="demo.owner">Salon Owner</strong
+              ><small data-i18n="app.admin">Administrator</small>
+            </div>
+            <button
+              class="icon-button small"
+              id="profileMenu"
+              data-i18n-aria="app.profileOptions"
+              aria-label="Profile options"
+            >
+              •••
+            </button>
+          </div>
+        </div>
+      </aside>
+      <div class="scrim" id="scrim"></div>
+
+      <!-- ========== MAIN ========== -->
+      <main class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              class="icon-button mobile-menu"
+              id="mobileMenu"
+              data-i18n-aria="app.toggleNav"
+              aria-label="Menu"
+            >
+              ☰
+            </button>
+            <div class="breadcrumb">
+              <span data-i18n="nav.workspace">Workspace</span
+              ><span class="crumb-divider">/</span
+              ><strong id="currentBreadcrumb"></strong>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <div class="today-chip">
+              <span class="calendar-icon">▦</span><span id="todayLabel"></span>
+            </div>
+            <button
+              class="btn btn-secondary btn-sm shortcut-btn"
+              id="duesShortcut"
+              data-i18n-title="shortcuts.f3"
+            >
+              <kbd>F3</kbd>
+              <span data-i18n="billing.dueLookup">Due lookup</span>
+            </button>
+            <div class="language-toggle" role="group" aria-label="Language">
+              <button type="button" data-lang="en">EN</button>
+              <button type="button" data-lang="bn">বাংলা</button>
+            </div>
+            <button
+              class="icon-button notification-button"
+              id="notificationButton"
+              data-i18n-aria="app.notifications"
+              aria-label="Notifications"
+            >
+              ♧<i id="notifDot"></i>
+            </button>
+            <div class="top-user-avatar" id="topAvatar">TT</div>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <!-- ===== DASHBOARD ===== -->
+          <section class="page-view" id="page-dashboard">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow" id="dashEyebrow"></p>
+                <h1>
+                  <span id="greetingText"></span>
+                  <span class="heading-name" id="greetingName"></span>
+                  <span class="wave">✦</span>
+                </h1>
+                <p class="subheading" data-i18n="dashboard.subheading">
+                  Here's what's happening at your salon today.
+                </p>
+              </div>
+              <div class="heading-actions">
+                <button class="btn btn-secondary" id="exportDemoBtn">
+                  ⇩ <span data-i18n="dashboard.export">Export summary</span>
+                </button>
+                <a class="btn btn-primary" href="#/billing"
+                  >＋
+                  <span data-i18n="dashboard.newBill">Create new bill</span></a
+                >
+              </div>
+            </div>
+
+            <div class="notice-banner" id="welcomeNotice">
+              <div class="notice-symbol">✦</div>
+              <div class="notice-copy">
+                <strong data-i18n="dashboard.welcomeTitle">Welcome</strong>
+                <p data-i18n="dashboard.welcomeText">Explore.</p>
+              </div>
+              <button
+                class="notice-close"
+                id="dismissNotice"
+                data-i18n-aria="common.close"
+                aria-label="Close"
+              >
+                ×
+              </button>
+            </div>
+
+            <div class="stats-grid">
+              <article class="stat-card">
+                <div class="stat-top">
+                  <span data-i18n="dashboard.revenue">Today's revenue</span
+                  ><span class="stat-icon ic-teal">৳</span>
+                </div>
+                <div class="stat-value" id="revenueStat"></div>
+                <div class="stat-bottom">
+                  <span class="trend positive"
+                    >↗ <span id="revTrend"></span></span
+                  ><span data-i18n="dashboard.vsYesterday">vs. yesterday</span>
+                </div>
+                <div class="mini-bars" aria-hidden="true">
+                  <i style="height: 35%"></i><i style="height: 48%"></i
+                  ><i style="height: 40%"></i><i style="height: 65%"></i
+                  ><i style="height: 52%"></i><i style="height: 75%"></i
+                  ><i style="height: 60%"></i><i style="height: 88%"></i
+                  ><i style="height: 72%"></i><i style="height: 100%"></i>
+                </div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top">
+                  <span data-i18n="dashboard.clients">Clients served</span
+                  ><span class="stat-icon ic-char">♙</span>
+                </div>
+                <div class="stat-value" id="clientsStat"></div>
+                <div class="stat-bottom">
+                  <span class="trend positive"
+                    >↗ <span id="clientTrend"></span></span
+                  ><span data-i18n="dashboard.vsYesterday">vs. yesterday</span>
+                </div>
+                <div class="stat-avatars" id="clientAvatars"></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top">
+                  <span data-i18n="dashboard.dues">Pending dues</span
+                  ><span class="stat-icon ic-amber">৳</span>
+                </div>
+                <div class="stat-value" id="duesStat"></div>
+                <div class="stat-bottom">
+                  <span class="trend warning" id="duesInvoices"></span
+                  ><span data-i18n="dashboard.needAttention"
+                    >need attention</span
+                  >
+                </div>
+                <button
+                  class="text-link"
+                  id="reviewDuesBtn"
+                  data-i18n="dashboard.reviewDues"
+                >
+                  Review dues →
+                </button>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top">
+                  <span data-i18n="dashboard.staffOnDuty">Staff on duty</span
+                  ><span class="stat-icon ic-tealsoft">♟</span>
+                </div>
+                <div class="stat-value">
+                  <span id="dutyStat"></span>
+                  <small>/ <span id="staffAllStat"></span></small>
+                </div>
+                <div class="stat-bottom">
+                  <span class="status-dot"></span
+                  ><span id="staffOffText"></span>
+                </div>
+                <a
+                  class="text-link"
+                  href="#/staff"
+                  data-i18n="dashboard.viewStaff"
+                  >View staff →</a
+                >
+              </article>
+            </div>
+
+            <div class="dashboard-grid">
+              <section class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 data-i18n="dashboard.liveQueue">Live queue</h2>
+                    <p data-i18n="dashboard.liveQueueSub">Walk-ins</p>
+                  </div>
+                  <a
+                    class="link-button"
+                    href="#/queue"
+                    data-i18n="dashboard.viewQueue"
+                    >View queue →</a
+                  >
+                </div>
+                <div class="queue-summary">
+                  <span
+                    ><i class="legend-dot waiting"></i><b id="waitingCount"></b>
+                    <span data-i18n="status.waiting">Waiting</span></span
+                  >
+                  <span
+                    ><i class="legend-dot serving"></i><b id="servingCount"></b>
+                    <span data-i18n="status.in_service">In service</span></span
+                  >
+                  <span class="avg-wait"
+                    ><span data-i18n="dashboard.avgWait">Avg. wait</span>
+                    <b id="avgWait"></b
+                  ></span>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th data-i18n="queue.client">Client</th>
+                        <th data-i18n="queue.service">Service</th>
+                        <th data-i18n="queue.stylist">Barber</th>
+                        <th data-i18n="queue.status">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dashboardQueueBody"></tbody>
+                  </table>
+                </div>
+                <button
+                  class="btn btn-outline full-width mt"
+                  id="dashAddWalkin"
+                >
+                  ＋ <span data-i18n="queue.addWalkin">Add walk-in</span>
+                </button>
+              </section>
+
+              <section class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 data-i18n="dashboard.paymentOverview">
+                      Payment overview
+                    </h2>
+                    <p data-i18n="dashboard.collected">Collected today</p>
+                  </div>
+                </div>
+                <div class="payment-total" id="paymentTotal"></div>
+                <div class="payment-chart">
+                  <div class="donut-chart" id="donut">
+                    <div class="donut-hole">
+                      <strong id="donutValue"></strong
+                      ><small data-i18n="dashboard.collectedShort"
+                        >Collected</small
+                      >
+                    </div>
+                  </div>
+                  <div class="payment-legend" id="paymentLegend"></div>
+                </div>
+                <div class="panel-footer-note">
+                  <span class="status-dot"></span
+                  ><span data-i18n="dashboard.demoFigures"
+                    >Demo figures · not connected to payments</span
+                  >
+                </div>
+              </section>
+            </div>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 data-i18n="dashboard.activity">Recent activity</h2>
+                  <p data-i18n="dashboard.activitySub">Latest updates</p>
+                </div>
+                <a
+                  class="link-button"
+                  href="#/reports"
+                  data-i18n="dashboard.viewReports"
+                  >View reports →</a
+                >
+              </div>
+              <div class="activity-list" id="activityList"></div>
+            </section>
+          </section>
+
+          <!-- ===== QUEUE & BOOKING ===== -->
+          <section class="page-view" id="page-queue">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow" data-i18n="queue.eyebrow">FRONT DESK</p>
+                <h1 data-i18n="nav.queue">Queue & Booking</h1>
+                <p class="subheading" data-i18n="queue.subheading">
+                  Manage walk-ins and appointments.
+                </p>
+              </div>
+              <div class="heading-actions">
+                <button class="btn btn-secondary" id="addBookingBtn">
+                  ▦ <span data-i18n="queue.newBooking">New booking</span>
+                </button>
+                <button class="btn btn-primary" id="addWalkinTop">
+                  ＋ <span data-i18n="queue.addWalkin">Add walk-in</span>
+                  <kbd>F1</kbd>
+                </button>
+              </div>
+            </div>
+            <div class="stats-grid compact-stats">
+              <article class="stat-card">
+                <div class="stat-top" data-i18n="queue.waitingNow">
+                  Waiting now
+                </div>
+                <div class="stat-value" id="qWaiting"></div>
+                <div class="stat-bottom" data-i18n="queue.clientsInQueue">
+                  Clients in queue
+                </div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top" data-i18n="queue.serving">
+                  Currently serving
+                </div>
+                <div class="stat-value" id="qServing"></div>
+                <div class="stat-bottom" data-i18n="queue.inProgress">
+                  Service in progress
+                </div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top" data-i18n="queue.completedToday">
+                  Completed today
+                </div>
+                <div class="stat-value" id="qCompleted"></div>
+                <div class="stat-bottom" data-i18n="queue.demoCount">
+                  Demo count
+                </div>
+              </article>
+            </div>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 data-i18n="queue.todayQueue">Today's queue</h2>
+                  <p data-i18n="queue.todayQueueSub">Update status</p>
+                </div>
+                <div class="table-tools">
+                  <input
+                    type="search"
+                    id="queueSearch"
+                    data-i18n-ph="queue.searchPh"
+                    placeholder="Search"
+                  /><select id="queueFilter" aria-label="Filter"></select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-i18n="queue.token">Token</th>
+                      <th data-i18n="queue.client">Client</th>
+                      <th data-i18n="queue.service">Service</th>
+                      <th data-i18n="queue.stylist">Barber</th>
+                      <th data-i18n="queue.arrival">Arrival</th>
+                      <th data-i18n="queue.status">Status</th>
+                      <th data-i18n="common.actions">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fullQueueBody"></tbody>
+                </table>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 data-i18n="queue.appointments">Appointments</h2>
+                  <p data-i18n="queue.appointmentsSub">Booked clients</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-i18n="queue.time">Time</th>
+                      <th data-i18n="queue.client">Client</th>
+                      <th data-i18n="queue.service">Service</th>
+                      <th data-i18n="queue.stylist">Barber</th>
+                      <th data-i18n="queue.status">Status</th>
+                      <th data-i18n="common.actions">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bookingBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <!-- ===== BILLING ===== -->
+          <section class="page-view" id="page-billing">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow" data-i18n="billing.eyebrow">POINT OF SALE</p>
+                <h1 data-i18n="nav.billing">Billing / POS</h1>
+                <p class="subheading" data-i18n="billing.subheading">
+                  Create a bill.
+                </p>
+              </div>
+              <div class="heading-actions">
+                <button class="btn btn-secondary" id="duesBtn">
+                  ৳ <span data-i18n="billing.dueLookup">Due lookup</span>
+                  <kbd>F3</kbd></button
+                ><span class="demo-pill" data-i18n="common.demoMode"
+                  >DEMO MODE</span
+                >
+              </div>
+            </div>
+            <div class="billing-layout">
+              <section class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 data-i18n="billing.chooseServices">Choose services</h2>
+                    <p data-i18n="billing.tapToAdd">Tap a service to add it.</p>
+                  </div>
+                </div>
+                <input
+                  class="full-search"
+                  id="serviceSearch"
+                  type="search"
+                  data-i18n-ph="billing.searchServices"
+                  placeholder="Search services"
+                />
+                <div class="service-grid" id="serviceGrid"></div>
+                <div class="retail-note" data-i18n="billing.retailNote">
+                  Retail later.
+                </div>
+              </section>
+              <section class="panel bill-panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 data-i18n="billing.currentBill">Current bill</h2>
+                    <p data-i18n="billing.invoicePreview">Invoice preview</p>
+                  </div>
+                  <button
+                    class="link-button"
+                    id="clearBill"
+                    data-i18n="billing.clearAll"
+                  >
+                    Clear all
+                  </button>
+                </div>
+                <label
+                  class="field-label"
+                  for="billCustomer"
+                  data-i18n="billing.customerLabel"
+                  >Customer</label
+                >
+                <input
+                  id="billCustomer"
+                  class="form-control"
+                  list="customerList"
+                  data-i18n-ph="billing.customerPh"
+                  placeholder="Name / phone"
+                /><datalist id="customerList"></datalist>
+                <label
+                  class="field-label"
+                  for="billStylist"
+                  data-i18n="billing.stylistLabel"
+                  >Barber</label
+                >
+                <select id="billStylist" class="form-control"></select>
+                <div class="bill-items" id="billItems"></div>
+                <div class="discount-row">
+                  <label for="discountInput" data-i18n="billing.discount"
+                    >Discount (৳)</label
+                  ><input type="number" id="discountInput" min="0" value="0" />
+                </div>
+                <div class="bill-totals">
+                  <div>
+                    <span data-i18n="billing.subtotal">Subtotal</span
+                    ><b id="billSubtotal"></b>
+                  </div>
+                  <div>
+                    <span data-i18n="billing.discountShort">Discount</span
+                    ><b id="billDiscount"></b>
+                  </div>
+                  <div class="grand-total">
+                    <span data-i18n="billing.total">Total</span
+                    ><strong id="billTotal"></strong>
+                  </div>
+                </div>
+                <label class="field-label" data-i18n="billing.paymentMethod"
+                  >Payment method</label
+                >
+                <div class="payment-methods" id="paymentMethods"></div>
+                <label
+                  class="field-label"
+                  for="amountPaid"
+                  data-i18n="billing.received"
+                  >Amount received (৳)</label
+                >
+                <input
+                  type="number"
+                  id="amountPaid"
+                  class="form-control"
+                  min="0"
+                />
+                <div class="due-preview">
+                  <span data-i18n="billing.remainingDue">Remaining due</span
+                  ><strong id="dueAmount"></strong>
+                </div>
+                <button
+                  class="btn btn-primary full-width complete-bill"
+                  id="completeBill"
+                >
+                  <span data-i18n="billing.complete">Complete bill</span>
+                  <span>→ <kbd>F2</kbd></span>
+                </button>
+                <p class="small-print" data-i18n="billing.demoOnly">
+                  Demo only.
+                </p>
+              </section>
+            </div>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 data-i18n="billing.invoices">Invoices</h2>
+                  <p data-i18n="billing.invoicesSub">Session invoices</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-i18n="billing.colInvoice">Invoice</th>
+                      <th data-i18n="billing.colCustomer">Customer</th>
+                      <th data-i18n="billing.colTotal">Total</th>
+                      <th data-i18n="billing.colPaid">Paid</th>
+                      <th data-i18n="billing.colDue">Due</th>
+                      <th data-i18n="billing.colStatus">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="invoiceBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <!-- ===== CUSTOMERS ===== -->
+          <section class="page-view" id="page-customers">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow" data-i18n="customers.eyebrow">CUSTOMERS</p>
+                <h1 data-i18n="nav.customers">Customers</h1>
+                <p class="subheading" data-i18n="customers.subheading">
+                  Records.
+                </p>
+              </div>
+              <button class="btn btn-primary" id="addCustomerBtn">
+                ＋ <span data-i18n="customers.add">Add customer</span>
+              </button>
+            </div>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 data-i18n="customers.directory">Directory</h2>
+                  <p data-i18n="customers.directorySub">Sample</p>
+                </div>
+                <input
+                  type="search"
+                  id="customerSearch"
+                  data-i18n-ph="customers.searchPh"
+                  placeholder="Search"
+                />
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-i18n="customers.colCustomer">Customer</th>
+                      <th data-i18n="common.phone">Phone</th>
+                      <th data-i18n="customers.colVisits">Visits</th>
+                      <th data-i18n="customers.colSpend">Lifetime spend</th>
+                      <th data-i18n="customers.colLast">Last visit</th>
+                    </tr>
+                  </thead>
+                  <tbody id="customersBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <!-- ===== SERVICES ===== -->
+          <section class="page-view" id="page-services">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow" data-i18n="services.eyebrow">CATALOG</p>
+                <h1 data-i18n="nav.services">Services</h1>
+                <p class="subheading" data-i18n="services.subheading">Menu.</p>
+              </div>
+              <button class="btn btn-primary" id="addServiceBtn">
+                ＋ <span data-i18n="services.add">Add service</span>
+              </button>
+            </div>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 data-i18n="services.menu">Men's grooming menu</h2>
+                  <p data-i18n="services.menuSub">Templates</p>
+                </div>
+                <input
+                  type="search"
+                  id="servicePageSearch"
+                  data-i18n-ph="billing.searchServices"
+                  placeholder="Search"
+                />
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-i18n="services.colService">Service</th>
+                      <th data-i18n="services.colCategory">Category</th>
+                      <th data-i18n="services.colDuration">Duration</th>
+                      <th data-i18n="services.colPrice">Price</th>
+                      <th data-i18n="common.actions">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="servicesBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <!-- ===== STAFF ===== -->
+          <section class="page-view" id="page-staff">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow" data-i18n="staff.eyebrow">TEAM</p>
+                <h1 data-i18n="nav.staff">Staff & Commission</h1>
+                <p class="subheading" data-i18n="staff.subheading">Team.</p>
+              </div>
+              <button class="btn btn-primary" id="addStaffBtn">
+                ＋ <span data-i18n="staff.add">Add staff</span>
+              </button>
+            </div>
+            <div class="stats-grid compact-stats">
+              <article class="stat-card">
+                <div class="stat-top" data-i18n="staff.members">
+                  Staff members
+                </div>
+                <div class="stat-value" id="staffTotal"></div>
+                <div class="stat-bottom" data-i18n="staff.registered">
+                  Registered
+                </div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top" data-i18n="staff.onDuty">On duty</div>
+                <div class="stat-value" id="staffDuty"></div>
+                <div class="stat-bottom" data-i18n="staff.attendance">
+                  Attendance
+                </div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top" data-i18n="staff.commissionEst">
+                  Commission estimate
+                </div>
+                <div class="stat-value" id="commissionTotal"></div>
+                <div class="stat-bottom" data-i18n="staff.illustrative">
+                  Illustrative
+                </div>
+              </article>
+            </div>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 data-i18n="staff.directory">Team directory</h2>
+                  <p data-i18n="staff.directorySub">Commission rate</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-i18n="staff.colMember">Staff</th>
+                      <th data-i18n="staff.colRole">Role</th>
+                      <th data-i18n="staff.colStatus">Status</th>
+                      <th data-i18n="staff.colRate">Commission</th>
+                      <th data-i18n="staff.colEarnings">Earnings</th>
+                      <th data-i18n="common.actions">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="staffBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <!-- ===== INVENTORY ===== -->
+          <section class="page-view" id="page-inventory">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow" data-i18n="inventory.eyebrow">STOCK</p>
+                <h1 data-i18n="nav.inventory">Inventory</h1>
+                <p class="subheading" data-i18n="inventory.subheading">
+                  Stock.
+                </p>
+              </div>
+              <button class="btn btn-primary" id="addProductBtn">
+                ＋ <span data-i18n="inventory.add">Add product</span>
+              </button>
+            </div>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 data-i18n="inventory.stock">Product stock</h2>
+                  <p data-i18n="inventory.stockSub">Sample</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-i18n="inventory.colProduct">Product</th>
+                      <th data-i18n="inventory.colCategory">Category</th>
+                      <th data-i18n="inventory.colStock">Stock</th>
+                      <th data-i18n="inventory.colMin">Minimum</th>
+                      <th data-i18n="inventory.colStatus">Status</th>
+                      <th data-i18n="common.actions">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inventoryBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <!-- ===== REPORTS ===== -->
+          <section class="page-view" id="page-reports">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow" data-i18n="reports.eyebrow">AAJKER HISAB</p>
+                <h1>
+                  <span data-i18n="nav.reports">Aajker Hisab</span>
+                  <span class="muted-heading"
+                    >/
+                    <span data-i18n="reports.dailyClosing"
+                      >Daily closing</span
+                    ></span
+                  >
+                </h1>
+                <p class="subheading" data-i18n="reports.subheading">
+                  Collections.
+                </p>
+              </div>
+              <button class="btn btn-secondary" id="exportReportBtn">
+                ⇩ <span data-i18n="reports.export">Export report</span>
+              </button>
+            </div>
+            <div class="stats-grid compact-stats">
+              <article class="stat-card">
+                <div class="stat-top" data-i18n="reports.totalSales">
+                  Total sales
+                </div>
+                <div class="stat-value" id="reportSales"></div>
+                <div class="stat-bottom" data-i18n="reports.collectionSummary">
+                  Collection summary
+                </div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top" data-i18n="reports.cashExpected">
+                  Cash expected
+                </div>
+                <div class="stat-value" id="reportCash"></div>
+                <div class="stat-bottom" data-i18n="reports.verifyCash">
+                  Verify drawer
+                </div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top" data-i18n="reports.outstanding">
+                  Outstanding dues
+                </div>
+                <div class="stat-value" id="reportDues"></div>
+                <div class="stat-bottom" data-i18n="reports.acrossInvoices">
+                  Across invoices
+                </div>
+              </article>
+            </div>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 data-i18n="reports.reconciliation">
+                    Payment reconciliation
+                  </h2>
+                  <p data-i18n="reports.reconciliationSub">By channel</p>
+                </div>
+                <span class="demo-pill" data-i18n="common.sampleData"
+                  >SAMPLE DATA</span
+                >
+              </div>
+              <div class="reconciliation-list" id="reconList"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 data-i18n="reports.checklistTitle">Before closing</h2>
+                  <p data-i18n="reports.checklistSub">Tick each step</p>
+                </div>
+              </div>
+              <div class="checklist" id="closingChecklist"></div>
+              <button
+                class="btn btn-primary mt"
+                id="closeDayBtn"
+                disabled
+                data-i18n="reports.closeDay"
+              >
+                Close the day
+              </button>
+              <p class="small-print" data-i18n="reports.noSms">
+                No SMS in this prototype.
+              </p>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 data-i18n="reports.commissionToday">Commission today</h2>
+                  <p data-i18n="reports.commissionSub">Per team member</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-i18n="staff.colMember">Staff</th>
+                      <th data-i18n="staff.colRate">Rate</th>
+                      <th data-i18n="staff.colEarnings">Earnings</th>
+                    </tr>
+                  </thead>
+                  <tbody id="commissionBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <!-- ===== SETTINGS ===== -->
+          <section class="page-view" id="page-settings">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow" data-i18n="settings.eyebrow">PREFERENCES</p>
+                <h1 data-i18n="nav.settings">Settings</h1>
+                <p class="subheading" data-i18n="settings.subheading">
+                  Config.
+                </p>
+              </div>
+            </div>
+            <section class="panel settings-panel">
+              <h2 data-i18n="settings.profile">Business profile</h2>
+              <label
+                class="field-label"
+                for="businessNameInput"
+                data-i18n="settings.salonName"
+                >Salon name</label
+              >
+              <input class="form-control" id="businessNameInput" />
+              <label
+                class="field-label"
+                for="businessTypeInput"
+                data-i18n="settings.mode"
+                >Business mode</label
+              >
+              <select class="form-control" id="businessTypeInput"></select>
+              <label
+                class="field-label"
+                for="settingsLanguage"
+                data-i18n="settings.language"
+                >Language</label
+              >
+              <select class="form-control" id="settingsLanguage"></select>
+              <button
+                class="btn btn-primary"
+                id="saveSettingsBtn"
+                data-i18n="settings.save"
+              >
+                Save settings
+              </button>
+              <p class="small-print" data-i18n="settings.note">Session only.</p>
+            </section>
+            <section class="panel settings-panel">
+              <h2 data-i18n="settings.shortcuts">Keyboard shortcuts</h2>
+              <div class="shortcut-list">
+                <div>
+                  <kbd>F1</kbd><span data-i18n="shortcuts.f1">Add walk-in</span>
+                </div>
+                <div>
+                  <kbd>F2</kbd
+                  ><span data-i18n="shortcuts.f2">Open billing</span>
+                </div>
+                <div>
+                  <kbd>F3</kbd><span data-i18n="shortcuts.f3">Due lookup</span>
+                </div>
+                <div>
+                  <kbd>F4</kbd
+                  ><span data-i18n="shortcuts.f4">Daily closing</span>
+                </div>
+              </div>
+              <button
+                class="btn btn-secondary mt"
+                id="resetDemoBtn"
+                data-i18n="settings.reset"
+              >
+                Reset demo data
+              </button>
+            </section>
+          </section>
+
+          <footer class="app-footer">
+            <span data-i18n="app.footer">© 2026 GEKKO DIGITAL</span
+            ><span
+              ><span data-i18n="app.proto">Frontend prototype</span>
+              <b>v0.2.0</b></span
+            >
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+    <!-- Generic form modal (walk-in, booking, add/edit forms) -->
+    <dialog class="modal" id="formModal">
+      <form id="formModalForm" novalidate>
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow" id="formEyebrow"></p>
+            <h2 id="formTitle"></h2>
+          </div>
+          <button
+            type="button"
+            class="icon-button"
+            data-close
+            data-i18n-aria="common.close"
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+        <div id="formFields"></div>
+        <div class="modal-actions">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-close
+            data-i18n="common.cancel"
+          >
+            Cancel</button
+          ><button
+            type="submit"
+            class="btn btn-primary"
+            id="formSubmit"
+          ></button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Due lookup modal (F3) -->
+    <dialog class="modal modal-wide" id="duesModal">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow" data-i18n="billing.dueEyebrow">COLLECTIONS</p>
+          <h2 data-i18n="billing.dueTitle">Due lookup</h2>
+        </div>
+        <button
+          type="button"
+          class="icon-button"
+          data-close
+          data-i18n-aria="common.close"
+          aria-label="Close"
+        >
+          ×
+        </button>
+      </div>
+      <div class="due-tools">
+        <input
+          type="search"
+          class="form-control"
+          id="duesSearch"
+          data-i18n-ph="billing.dueSearchPh"
+          placeholder="Search"
+        />
+        <select
+          class="form-control"
+          id="duesMethod"
+          aria-label="Payment method"
+        ></select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="billing.colInvoice">Invoice</th>
+              <th data-i18n="billing.colCustomer">Customer</th>
+              <th data-i18n="billing.colDue">Due</th>
+              <th data-i18n="billing.collect">Collect</th>
+            </tr>
+          </thead>
+          <tbody id="duesBody"></tbody>
+        </table>
+      </div>
+      <div class="modal-actions">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-close
+          data-i18n="common.close"
+        >
+          Close
+        </button>
+      </div>
+    </dialog>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "name": "salon-management",
   "version": "0.1.0",
   "private": true,
@@ -36,5 +37,27 @@
     "eslint-config-next": "16.5.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+=======
+  "name": "salon-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bilingual men's salon management web and desktop application",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "node Backend/server.js",
+    "dev": "nodemon Backend/server.js",
+    "desktop": "electron .",
+    "check": "node --check Backend/server.js && node --check Backend/routes/customers.routes.js && node --check Backend/routes/services.routes.js && node --check Backend/routes/health.routes.js && node --check electron/main.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.12.0"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "nodemon": "^3.1.9"
+>>>>>>> 1e5c2de754e82ae82ba78f632c68a8b405cf7941
   }
 }
