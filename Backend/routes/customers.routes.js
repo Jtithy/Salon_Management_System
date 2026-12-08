@@ -1,12 +1,11 @@
-
 const express = require("express");
 const router = express.Router();
-const pool = require("../config/database");
+const db = require("../config/database");
 
-// GET /api/customers - Retrieve customers from MySQL
-router.get("/", async (_req, res) => {
+// GET /api/customers
+router.get("/", (_req, res, next) => {
   try {
-    const [customers] = await pool.query(`
+    const customers = db.prepare(`
       SELECT
         c.id,
         c.full_name AS name,
@@ -16,57 +15,55 @@ router.get("/", async (_req, res) => {
         MAX(i.created_at) AS lastTs
       FROM customers c
       LEFT JOIN invoices i ON i.customer_id = c.id
-      GROUP BY
-        c.id,
-        c.full_name,
-        c.phone,
-        c.visit_count,
-        c.created_at
-      ORDER BY c.created_at DESC
-    `);
+      GROUP BY c.id, c.full_name, c.phone, c.visit_count, c.created_at
+      ORDER BY c.created_at DESC, c.id DESC
+    `).all();
 
-    res.json(customers);
+    // The frontend reads result.data, so keep the response shape consistent.
+    return res.json({ data: customers });
   } catch (error) {
-    console.error("Get customers failed:", error.code, error.message);
-    res.status(500).json({ message: "Failed to retrieve customers" });
+    return next(error);
   }
 });
 
-// POST /api/customers - Add a customer to MySQL
-router.post("/", async (req, res) => {
+// POST /api/customers
+router.post("/", (req, res, next) => {
+  const name = String(req.body?.name || "").trim();
+  const phone = String(req.body?.phone || "").trim();
+
+  if (!name || !phone) {
+    return res.status(400).json({
+      message: "Customer name and phone are required."
+    });
+  }
+
   try {
-    const name = String(req.body.name || "").trim();
-    const phone = String(req.body.phone || "").trim();
+    const result = db.prepare(`
+      INSERT INTO customers (full_name, phone)
+      VALUES (?, ?)
+    `).run(name, phone);
 
-    if (!name || !phone) {
-      return res.status(400).json({
-        message: "Customer name and phone are required"
-      });
-    }
-
-    const [result] = await pool.execute(
-      `INSERT INTO customers (full_name, phone)
-       VALUES (?, ?)`,
-      [name, phone]
-    );
-
-    res.status(201).json({
-      id: result.insertId,
-      name,
-      phone,
-      visits: 0,
-      spend: 0,
-      lastTs: null
+    return res.status(201).json({
+      message: "Customer created successfully.",
+      data: {
+        id: Number(result.lastInsertRowid),
+        name,
+        phone,
+        visits: 0,
+        spend: 0,
+        lastTs: null
+      }
     });
   } catch (error) {
-    if (error.code === "ER_DUP_ENTRY") {
+    if (
+      error.code === "SQLITE_CONSTRAINT_UNIQUE" ||
+      /UNIQUE constraint failed: customers\.phone/i.test(error.message || "")
+    ) {
       return res.status(409).json({
-        message: "A customer with this phone number already exists"
+        message: "A customer with this phone number already exists."
       });
     }
-
-    console.error("Add customer failed:", error.code, error.message);
-    res.status(500).json({ message: "Failed to add customer" });
+    return next(error);
   }
 });
 

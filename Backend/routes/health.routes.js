@@ -1,20 +1,25 @@
 const express = require("express");
 const router = express.Router();
-const pool = require("../config/database");
+const db = require("../config/database");
 
-router.get("/", async (_req, res) => {
+router.get("/", (_req, res) => {
   try {
-    await pool.query("SELECT 1");
-    res.json({ status: "ok", message: "Salon Management API is running", database: "connected" });
+    db.prepare("SELECT 1 AS ok").get();
+    return res.json({
+      status: "ok",
+      message: "Salon Management API is running",
+      database: "connected",
+      engine: "SQLite"
+    });
   } catch (error) {
-    // Keep credentials out of the response; log the diagnostic in the server terminal.
-    console.error("MySQL health check failed:", error.code || error.message);
-    res.status(503).json({
+    console.error("SQLite health check failed:", error.code || error.message);
+    return res.status(503).json({
       status: "degraded",
-      message: "API is running, but MySQL could not be reached. Check the server terminal and .env settings.",
+      message: "API is running, but the SQLite database could not be accessed.",
       database: "disconnected",
-      code: error.code || "DB_CONNECTION_FAILED"
+      engine: "SQLite"
     });
   }
 });
+
 module.exports = router;

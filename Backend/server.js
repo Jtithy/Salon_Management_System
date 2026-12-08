@@ -2,6 +2,7 @@
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
+
 require("dotenv").config({
   path: path.resolve(__dirname, "../.env")
 });
@@ -18,9 +19,12 @@ const HOST = "127.0.0.1";
 const frontendPath = path.resolve(__dirname, "../Frontend");
 
 // Middleware
-app.use(cors({
-  origin: process.env.CORS_ORIGIN || true
-}));
+app.use(
+  cors({
+    origin: process.env.CORS_ORIGIN || true
+  })
+);
+
 app.use(express.json({ limit: "1mb" }));
 
 // API information
@@ -37,11 +41,12 @@ app.use("/api/health", healthRoutes);
 app.use("/api/customers", customerRoutes);
 app.use("/api/services", serviceRoutes);
 
-// Serve frontend files
+// Serve frontend static files
 app.use(express.static(frontendPath));
 
-// Frontend fallback
-app.get("*", (req, res, next) => {
+// Frontend fallback (Express 5 compatible)
+app.get("/{*path}", (req, res, next) => {
+  // Do not return the frontend for unknown API endpoints
   if (req.path.startsWith("/api/")) {
     return next();
   }
@@ -49,9 +54,19 @@ app.get("*", (req, res, next) => {
   res.sendFile(
     path.join(frontendPath, "index.html"),
     (err) => {
-      if (err) next(err);
+      if (err) {
+        next(err);
+      }
     }
   );
+});
+
+// Handle unmatched API endpoints
+app.use("/api", (req, res) => {
+  res.status(404).json({
+    message: "API endpoint not found",
+    path: req.originalUrl
+  });
 });
 
 // Centralized error handler
@@ -62,12 +77,12 @@ app.use((err, _req, res, _next) => {
   );
 
   if (
-    err.code === "ER_NO_SUCH_TABLE" ||
-    err.code === "ER_BAD_FIELD_ERROR"
+    typeof err.code === "string" &&
+    err.code.startsWith("SQLITE_") &&
+    /no such table|no such column|has no column named/i.test(err.message || "")
   ) {
     return res.status(503).json({
-      message:
-        "Database schema is not up to date. Check database/salon_management.sql and apply the required migrations."
+      message: "SQLite schema is missing a required table or column. Check src/lib/db.ts and the existing SQLite database."
     });
   }
 

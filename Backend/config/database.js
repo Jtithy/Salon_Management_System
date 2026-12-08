@@ -1,16 +1,21 @@
-const mysql = require("mysql2/promise");
-require("dotenv").config({ path: require("path").resolve(__dirname, "../../.env") });
+const Database = require("better-sqlite3");
+const fs = require("fs");
+const path = require("path");
 
-const pool = mysql.createPool({
-  host: process.env.DB_HOST || "localhost",
-  port: Number(process.env.DB_PORT || 3306),
-  user: process.env.DB_USER || "root",
-  password: process.env.DB_PASSWORD || "",
-  database: process.env.DB_NAME || "salon_management",
-  waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0,
-  decimalNumbers: true
-});
+// Use the existing SQLite database shared with the project.
+const dbPath = path.resolve(
+  __dirname,
+  "../../src/lib/salon_management.sqlite"
+);
 
-module.exports = pool;
+if (!fs.existsSync(dbPath)) {
+  throw new Error(
+    `SQLite database not found at: ${dbPath}. Keep the existing src/lib/salon_management.sqlite file in place.`
+  );
+}
+
+const db = new Database(dbPath);
+db.pragma("journal_mode = WAL");
+db.pragma("foreign_keys = ON");
+
+module.exports = db;
